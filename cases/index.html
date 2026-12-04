@@ -387,7 +387,7 @@ const L=[
   f:[['Antes do SMOTE',34,'0,34',0],['Depois do SMOTE',61,'0,61',1]],t:'Recall de quem responde'}];
 const ld=document.getElementById('labd'),lf=document.getElementById('labf');
 const lshow=i=>{document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',+x.dataset.p===i));ld.innerHTML=L[i].d;
- lf.innerHTML='<p class="muted" style="margin:0">'+L[i].t+'</p>'+L[i].f.map(r=>'<div class="hb"><span>'+r[0]+'</span><div><i class="'+(r[3]?'mint':'')+'" style="--w:'+r[1]+'%"></i></div><b>'+r[2]+'</b></div>').join('')+'<p class="muted" style="margin:0">Fonte: repositórios no github.com/wiltonds</p>';
+ lf.innerHTML='<p class="muted" style="margin:0">'+L[i].t+'</p>'+L[i].f.map(r=>'<div class="hb"><span>'+r[0]+'</span><div><i class="'+(r[3]?'mint':'')+'" style="--w:'+r[1]+'%"></i></div><b>'+r[2]+'</b></div>').join('');
  requestAnimationFrame(()=>requestAnimationFrame(()=>lf.closest('.s').classList.add('seen')));};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{lf.closest('.s').classList.remove('seen');lshow(+b.dataset.p)});lshow(0);
 }
