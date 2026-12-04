@@ -146,16 +146,16 @@ button{font:inherit;color:inherit}
   <div>
     <span class="tag">Case 2 · Multilaser · Mapear e estruturar</span>
     <h2>Como o job chegou</h2>
-    <p class="lead">Numa operação de vendas de <b>mais de R$ 35 milhões por ano</b>, comercial e produto precisavam de dado confiável para decidir canais digitais (site, marketplaces, e-commerce) e portfólio.</p>
-    <p>O dado estava preso no SAP e no Data Warehouse, longe de quem decidia.</p>
-    <p class="q">A pergunta real: onde e com que produtos crescer no digital?</p>
+    <p class="lead">A maior dor: mercadoria chegando com defeito na casa do cliente.</p>
+    <p>Do dia em que recebia o produto com problema até saber o que fazer, o cliente esperava <b>2 a 3 dias</b>. Resultado: reclamações no site e na ouvidoria, numa operação com SLA de atendimento muito exigente.</p>
+    <p class="q">A pergunta real: onde a jornada do cliente com problema trava, e como encurtá-la?</p>
   </div>
   <div class="fig">
     <p class="muted" style="margin:0">Cargo: Data Scientist de Marketing e Vendas, nov/2021 a ago/2024</p>
     <div class="cards3">
-      <div><b>Quem pedia</b><span>comercial, produto e inteligência de mercado</span></div>
-      <div><b>A decisão</b><span>em que canal digital e com que portfólio crescer</span></div>
-      <div><b>O gargalo</b><span>dado no SAP e no Data Warehouse, sem chegar a quem decide</span></div>
+      <div><b>O sintoma</b><span>reclamações no site e na ouvidoria</span></div>
+      <div><b>A causa provável</b><span>uma jornada que ninguém tinha mapeado de ponta a ponta</span></div>
+      <div><b>A régua</b><span>resolver dentro da política de devolução, sem atalhos</span></div>
     </div>
   </div>
 </section>
@@ -163,37 +163,36 @@ button{font:inherit;color:inherit}
 <section class="s" data-case="Case 2 · Multilaser" data-steps="3 4">
   <div>
     <span class="tag">Case 2 · Multilaser · Diagnosticar e resolver</span>
-    <h2>Levar o dado até quem decide</h2>
-    <p>Construí o caminho do dado de ponta a ponta. Clique em cada etapa do fluxo.</p>
+    <h2>A jornada do cliente, do dia 0 à solução</h2>
+    <p>Não era só a devolução: era tudo o que acontecia entre a reclamação e a resposta. Clique em cada etapa.</p>
   </div>
   <div class="fig">
     <div class="flow" id="flow">
-      <button class="on" data-i="0">SAP e Data Warehouse</button>
-      <button data-i="1">Pipelines</button>
-      <button data-i="2">Cruzamento</button>
-      <button data-i="3">IA e automação</button>
-      <button data-i="4">Quem decide</button>
+      <button class="on" data-i="0">Dia 0: produto com defeito</button>
+      <button data-i="1">Reclamação</button>
+      <button class="warn" data-i="2">Etapas não mapeadas</button>
+      <button data-i="3">Mapeamento e dados</button>
+      <button data-i="4">Solução em horas</button>
     </div>
     <div class="tld" id="flowd"></div>
   </div>
 </section>
-<style>.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow button{flex:1 1 120px;min-height:56px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:15px;padding:8px;position:relative}.flow button.on{background:var(--mint);color:var(--on);border-color:var(--mint);font-weight:600}</style>
+<style>.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow button{flex:1 1 130px;min-height:60px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:15px;padding:8px}.flow button.warn{border:2px dashed var(--ink)}.flow button.on{background:var(--mint);color:var(--on);border-color:var(--mint);font-weight:600}</style>
 
 <section class="s" data-case="Case 2 · Multilaser" data-steps="5">
   <div>
     <span class="tag">Case 2 · Multilaser · Impacto</span>
-    <h2>O que mudou de fato</h2>
-    <p>Nas contas que eu acompanhava, a entrega ficou cerca de <b>15 pontos percentuais acima da média</b> da operação, e o ciclo de cada pedido ficou <b>8 a 9 horas mais curto</b>.</p>
-    <p class="q">Dado bom é o que chega a tempo de mudar a decisão.</p>
+    <h2>De 2 a 3 dias para 12 a 18 horas</h2>
+    <p>O tempo entre o cliente reclamar e saber o que fazer caiu cerca de <b>75%</b>, com a jornada mapeada, os dados estruturados e os canais conectados.</p>
+    <p class="q">Atrito que ninguém mapeou vira reclamação. Mapeado, vira processo.</p>
   </div>
   <div class="fig">
-    <p class="muted" style="margin:0">Desempenho de entrega</p>
-    <div class="hb"><span>Média</span><div><i style="--w:45%"></i></div><b>45%</b></div>
-    <div class="hb"><span>Minhas contas</span><div><i class="mint" style="--w:60%"></i></div><b>~60%</b></div>
-    <div class="big"><b>−8 a 9 h</b><span>no ciclo de cada pedido, com otimização do supply chain baseada em dados</span></div>
+    <p class="muted" style="margin:0">Tempo até o cliente ter uma solução, em horas</p>
+    <div class="hb"><span>Antes</span><div><i style="--w:100%"></i></div><b>48–72 h</b></div>
+    <div class="hb"><span>Depois</span><div><i class="mint" style="--w:25%"></i></div><b>12–18 h</b></div>
+    <div class="big"><b>~75% menos</b><span>nas duas pontas: 48 h para 12 h e 72 h para 18 h</span></div>
   </div>
 </section>
-<style>.big{display:grid;gap:4px;background:var(--bg);border-radius:14px;padding:18px}.big b{font-family:'Space Grotesk';font-size:clamp(34px,5vw,52px);line-height:1}.big span{color:var(--soft)}</style>
 
 <!-- CASE 3 FIEA -->
 <section class="s" data-case="Case 3 · Sistema FIEA" data-steps="1 2">
@@ -337,20 +336,20 @@ S.forEach(s=>io.observe(s));upd();
 /* Tutumalu timeline */
 const T=[
  ['Mapear o mercado','Fiz web scraping de lojas de artesanato nos EUA, limpei e organizei os dados e fiz análise estatística para entender onde estavam e qual era o perfil do cliente ideal.'],
- ['Medir o cliente','Acompanhei aquisição e retenção e calculei o valor de cada loja no tempo (CLV: ticket médio × frequência de reposição × tempo de relacionamento). Por que uma fórmula simples e não um modelo probabilístico: base pequena, B2B com reposição regular, e o time precisava entender.'],
- ['Testar canais','No Facebook, combinei mídia paga e orgânico em grupos de artesanato e fiz testes A/B de mensagem e público. Com pouco volume, testava diferenças grandes, porque diferenças pequenas não aparecem com significância estatística.'],
+ ['Medir o cliente','Acompanhei aquisição e retenção e calculei o valor de cada loja no tempo (CLV, no padrão de mercado: ticket médio × frequência de compra × tempo de relacionamento).'],
+ ['Testar canais','No Facebook, combinei mídia paga e orgânico em grupos de artesanato. No nosso site, fiz testes A/B de botões, fotos, criativos e funcionalidades, comparando a conversão de cada versão.'],
  ['Focar','Concentrei o esforço nos perfis de loja com mais recompra. Lente comportamental: recompra é hábito, e um lojista que passa do intervalo normal sem pedir é sinal de risco.']];
 const tld=document.getElementById('tld');const tb=[...document.querySelectorAll('#tl button')];
 const tshow=i=>{tb.forEach((b,j)=>b.classList.toggle('on',j===i));tld.innerHTML='<h3>'+T[i][0]+'</h3><p>'+T[i][1]+'</p>'};
 tb.forEach((b,i)=>b.onclick=()=>tshow(i));tshow(0);
 
-/* Multilaser flow */
+/* Multilaser jornada */
 const F=[
- ['SAP e Data Warehouse','Onde o dado nascia: vendas, pedidos, portfólio. Rico, mas longe de quem decidia.'],
- ['Pipelines','Construí e mantive pipelines do SAP e do Data Warehouse para negócio, produto e inteligência de mercado. O dado passou a chegar atualizado, sem extração manual.'],
- ['Cruzamento','Juntei dados de mercado, de vendas e de comportamento digital para apoiar novos canais (site, marketplaces, e-commerce) e decisões de portfólio.'],
- ['IA e automação','Apliquei IA generativa e automação em propostas comerciais e na inteligência de mercado, com revisão humana antes de sair.'],
- ['Quem decide','Comercial, produto e inteligência de mercado com o dado na mão, e o supply chain otimizado com dados para encurtar o ciclo do pedido.']];
+ ['Dia 0: produto com defeito','O cliente recebe a mercadoria com problema. A partir daqui, cada hora sem resposta pesa na experiência.'],
+ ['Reclamação','O mesmo problema entrava pelo site, pela central de relacionamento e pela ouvidoria, em canais que não conversavam entre si.'],
+ ['Etapas não mapeadas','Entre a central de relacionamento e o sistema logístico havia passos sem registro e sem dono. Era aqui que o cliente esperava 2 a 3 dias só para saber o que fazer.'],
+ ['Mapeamento e dados','Mapeei a jornada de ponta a ponta, estruturei os dados do SAP e do Data Warehouse e conectei os canais numa visão omnichannel: cada caso passou a ser rastreável do dia 0 até a solução.'],
+ ['Solução em horas','O cliente passou a ser orientado em 12 a 18 horas, sempre dentro da política de devolução.']];
 const fd=document.getElementById('flowd');const fb=[...document.querySelectorAll('#flow button')];
 const fshow=i=>{fb.forEach((b,j)=>b.classList.toggle('on',j===i));fd.innerHTML='<h3>'+F[i][0]+'</h3><p>'+F[i][1]+'</p>'};
 fb.forEach((b,i)=>b.onclick=()=>fshow(i));fshow(0);
