@@ -191,6 +191,7 @@ button{font:inherit;color:inherit}
     <div class="hb"><span>Antes</span><div><i style="--w:100%"></i></div><b>48–72 h</b></div>
     <div class="hb"><span>Depois</span><div><i class="mint" style="--w:25%"></i></div><b>12–18 h</b></div>
     <div class="big"><b>~75% menos</b><span>nas duas pontas: 48 h para 12 h e 72 h para 18 h</span></div>
+    <p class="muted" style="margin:0"><b>Como medimos:</b> antes, pelos chamados abertos e canais de contato da central de atendimento e pelos relatos de reclamação no site. Depois, pelas ferramentas que implementamos com a central e a TI, que passaram a rastrear a jornada inteira.</p>
   </div>
 </section>
 
@@ -348,7 +349,7 @@ const F=[
  ['Dia 0: produto com defeito','O cliente recebe a mercadoria com problema. A partir daqui, cada hora sem resposta pesa na experiência.'],
  ['Reclamação','O mesmo problema entrava pelo site, pela central de relacionamento e pela ouvidoria, em canais que não conversavam entre si.'],
  ['Etapas não mapeadas','Entre a central de relacionamento e o sistema logístico havia passos sem registro e sem dono. Era aqui que o cliente esperava 2 a 3 dias só para saber o que fazer.'],
- ['Mapeamento e dados','Mapeei a jornada de ponta a ponta, estruturei os dados do SAP e do Data Warehouse e conectei os canais numa visão omnichannel: cada caso passou a ser rastreável do dia 0 até a solução.'],
+ ['Mapeamento e dados','Cruzei os chamados da central de atendimento, os canais de contato e os relatos de reclamação no site para mapear a jornada de ponta a ponta. Com a central e a TI, estruturamos os dados e implementamos ferramentas numa visão omnichannel: cada caso passou a ser rastreável do dia 0 até a solução.'],
  ['Solução em horas','O cliente passou a ser orientado em 12 a 18 horas, sempre dentro da política de devolução.']];
 const fd=document.getElementById('flowd');const fb=[...document.querySelectorAll('#flow button')];
 const fshow=i=>{fb.forEach((b,j)=>b.classList.toggle('on',j===i));fd.innerHTML='<h3>'+F[i][0]+'</h3><p>'+F[i][1]+'</p>'};
