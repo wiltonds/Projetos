@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilton Costa · Cases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: sóbrio e seguro, como um analista sênior apresentando a um cliente.
+   IDEA: um caderno de campo de investigação: cada case anda pelas mesmas 5 etapas do método.
+   PICTURE: em cada tela, um gráfico vivo com dados reais (funil, pontos, barras, pipeline).
+   COLOUR and TYPE: preto e branco com um campo menta; Space Grotesk 700 + Inter.
+   LAYOUT: barra fixa com o método no topo; slides laterais; metade texto, metade gráfico. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e3e3e3,#2a2a2a);--panel:light-dark(#f5f5f3,#181818);--mint:#b8f5d0;--mintink:light-dark(#0b5a33,#b8f5d0);--on:#0b1f14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mintink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;gap:16px;padding:0 max(3vw,14px);border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+.who{font-family:'Space Grotesk';font-weight:700;white-space:nowrap}
+.case{color:var(--soft);font-size:14px;white-space:nowrap}
+.steps{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto}
+.steps button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap;cursor:pointer;min-height:40px}
+.steps button.on{background:var(--mint);color:var(--on);border-color:var(--mint);font-weight:600}
+.steps button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){.case{display:none}.steps button span{display:none}}
+</style>
+<header class="top">
+  <div class="who">Wilton Costa</div>
+  <div class="case" id="caseName">Do dado à decisão</div>
+  <nav class="steps" id="steps" aria-label="Etapas do método">
+    <button data-k="1">1 <span>Mapear</span></button>
+    <button data-k="2">2 <span>Estruturar</span></button>
+    <button data-k="3">3 <span>Diagnosticar</span></button>
+    <button data-k="4">4 <span>Resolver</span></button>
+    <button data-k="5">5 <span>Impacto</span></button>
+  </nav>
+</header>
+
+<style>
+.deck{position:fixed;inset:64px 0 64px 0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-content:center}
+.s.full{grid-template-columns:minmax(0,1fr)}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--mintink);margin-bottom:12px}
+.s h2{font-size:clamp(30px,4vw,48px);margin-bottom:18px}
+.s p{max-width:60ch;margin:0 0 12px}
+.lead{font-size:19px}
+.muted{color:var(--soft);font-size:14px}
+.fig{background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:340px}
+.q{border-left:6px solid var(--mint);padding:6px 0 6px 16px;font-family:'Space Grotesk';font-weight:700;font-size:22px;line-height:1.25;margin-top:18px}
+@media(max-width:820px){.s{grid-template-columns:minmax(0,1fr);align-content:start}}
+.foot{position:fixed;inset:auto 0 0 0;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,14px);border-top:1px solid var(--line);background:var(--bg)}
+.foot button{min-height:44px;min-width:44px;border:1px solid var(--line);background:none;border-radius:12px;padding:0 16px;cursor:pointer}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.count{font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+
+<main class="deck" id="deck">
+
+<section class="s" data-case="" data-steps="" id="inicio" style="grid-template-columns:minmax(0,6fr) minmax(0,6fr)">
+  <div>
+    <span class="tag">Entrevista · No One · Analista de Dados Sênior</span>
+    <h1 style="font-size:clamp(44px,7vw,84px);margin-bottom:20px">Do dado à decisão</h1>
+    <p class="lead">Três cases reais, contados do jeito que eu trabalho: do pedido que chega vago até a decisão medida.</p>
+    <p class="muted">Use as setas do teclado ou os botões abaixo. Os números são dos meus trabalhos; os projetos de laboratório usam bases públicas e estão sinalizados.</p>
+  </div>
+  <div class="fig" style="background:var(--mint);color:var(--on)">
+    <h3 style="font-size:22px">O método que atravessa os três cases</h3>
+    <ol class="m">
+      <li><b>Mapear</b> o pedido: que decisão, quem decide, prazo</li>
+      <li><b>Estruturar</b> a pergunta de negócio e as hipóteses</li>
+      <li><b>Diagnosticar</b> com dados: onde está o problema e quem é afetado</li>
+      <li><b>Resolver</b> e validar: método escolhido pelo problema, não pela moda</li>
+      <li><b>Impacto</b>: a decisão aconteceu? o que mudou?</li>
+    </ol>
+  </div>
+</section>
+<style>.m{margin:0;padding-left:22px;display:grid;gap:10px;font-size:17px}.m b{font-family:'Space Grotesk'}</style>
+
+<!-- CASE 1 TUTUMALU -->
+<section class="s" data-case="Case 1 · Tutumalu" data-steps="1 2">
+  <div>
+    <span class="tag">Case 1 · Tutumalu · Mapear e estruturar</span>
+    <h2>Como o job chegou</h2>
+    <p class="lead">Cofundei a Tutumalu, de artesanato, nos EUA (2017–2019). O cliente era um nicho: <b>lojas físicas de artesanato</b>, num negócio B2B.</p>
+    <p>Empresa pequena, pouca verba, vendendo em outro país. O Facebook era o principal canal.</p>
+    <p class="q">A pergunta real: qual lojista vale a pena conquistar?</p>
+  </div>
+  <div class="fig">
+    <h3 style="font-size:20px">O que estava em jogo</h3>
+    <div class="cards3">
+      <div><b>Verba curta</b><span>cada real precisava ir para o lojista certo</span></div>
+      <div><b>Mercado distante</b><span>vender nos EUA sem conhecer o mapa de lojas</span></div>
+      <div><b>Canal único</b><span>Facebook como porta de entrada</span></div>
+    </div>
+  </div>
+</section>
+<style>.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cards3 div{background:var(--bg);border-radius:14px;padding:16px;display:grid;gap:6px}.cards3 b{font-family:'Space Grotesk';font-size:18px}.cards3 span{color:var(--soft);font-size:15px}@media(max-width:600px){.cards3{grid-template-columns:minmax(0,1fr)}}</style>
+
+<section class="s" data-case="Case 1 · Tutumalu" data-steps="3 4">
+  <div>
+    <span class="tag">Case 1 · Tutumalu · Diagnosticar e resolver</span>
+    <h2>O insight: o valor está na recompra</h2>
+    <p>Uma loja que repete pedido vale mais que várias que compram uma vez. Isso mudou o que medir e onde investir.</p>
+    <p class="muted">Clique nas etapas para ver o que fiz em cada uma.</p>
+  </div>
+  <div class="fig">
+    <div class="tl" id="tl">
+      <button class="on" data-i="0">Mapear o mercado</button>
+      <button data-i="1">Medir o cliente</button>
+      <button data-i="2">Testar canais</button>
+      <button data-i="3">Focar</button>
+    </div>
+    <div class="tld" id="tld"></div>
+  </div>
+</section>
+<style>.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tl button{min-height:56px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:15px;padding:8px}.tl button.on{background:var(--ink);color:var(--bg)}.tld{background:var(--bg);border-radius:14px;padding:20px;min-height:150px}.tld h3{font-size:22px;margin-bottom:8px}@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}</style>
+
+<section class="s" data-case="Case 1 · Tutumalu" data-steps="5">
+  <div>
+    <span class="tag">Case 1 · Tutumalu · Impacto</span>
+    <h2>+50% na carteira de clientes em 8 meses</h2>
+    <p>Mídia paga e orgânico no Facebook, principalmente em grupos de artesanato, onde os donos de loja já conversavam entre si.</p>
+    <p class="q">Recompra é hábito. Em B2B, o cliente certo vale mais que muitos clientes.</p>
+  </div>
+  <div class="fig">
+    <p class="muted" style="margin:0">Carteira de clientes, índice (início = 100)</p>
+    <div class="hb"><span>Início</span><div><i style="--w:66%"></i></div><b>100</b></div>
+    <div class="hb"><span>8 meses</span><div><i class="mint" style="--w:100%"></i></div><b>150+</b></div>
+    <p class="muted" style="margin:0">Fonte: histórico de clientes da Tutumalu. Índice para comparação; o número absoluto não é o ponto.</p>
+  </div>
+</section>
+<style>.hb{display:grid;grid-template-columns:92px minmax(0,1fr) 72px;align-items:center;gap:12px}.hb>div{height:36px;background:var(--bg);border-radius:8px;overflow:hidden}.hb i{display:block;height:100%;width:0;background:var(--ink);border-radius:8px;transition:width 1s ease-out}.hb i.mint{background:var(--mint)}.s.seen .hb i{width:var(--w)}.hb b{font-family:'Space Grotesk';font-size:22px;text-align:right;white-space:nowrap}.hb span{font-size:15px}</style>
+
+<!-- CASE 2 MULTILASER -->
+<section class="s" data-case="Case 2 · Multilaser" data-steps="1 2">
+  <div>
+    <span class="tag">Case 2 · Multilaser · Mapear e estruturar</span>
+    <h2>Como o job chegou</h2>
+    <p class="lead">Numa operação de vendas de <b>mais de R$ 35 milhões por ano</b>, comercial e produto precisavam de dado confiável para decidir canais digitais (site, marketplaces, e-commerce) e portfólio.</p>
+    <p>O dado estava preso no SAP e no Data Warehouse, longe de quem decidia.</p>
+    <p class="q">A pergunta real: onde e com que produtos crescer no digital?</p>
+  </div>
+  <div class="fig">
+    <p class="muted" style="margin:0">Cargo: Data Scientist de Marketing e Vendas, nov/2021 a ago/2024</p>
+    <div class="cards3">
+      <div><b>Quem pedia</b><span>comercial, produto e inteligência de mercado</span></div>
+      <div><b>A decisão</b><span>em que canal digital e com que portfólio crescer</span></div>
+      <div><b>O gargalo</b><span>dado no SAP e no Data Warehouse, sem chegar a quem decide</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-case="Case 2 · Multilaser" data-steps="3 4">
+  <div>
+    <span class="tag">Case 2 · Multilaser · Diagnosticar e resolver</span>
+    <h2>Levar o dado até quem decide</h2>
+    <p>Construí o caminho do dado de ponta a ponta. Clique em cada etapa do fluxo.</p>
+  </div>
+  <div class="fig">
+    <div class="flow" id="flow">
+      <button class="on" data-i="0">SAP e Data Warehouse</button>
+      <button data-i="1">Pipelines</button>
+      <button data-i="2">Cruzamento</button>
+      <button data-i="3">IA e automação</button>
+      <button data-i="4">Quem decide</button>
+    </div>
+    <div class="tld" id="flowd"></div>
+  </div>
+</section>
+<style>.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow button{flex:1 1 120px;min-height:56px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:15px;padding:8px;position:relative}.flow button.on{background:var(--mint);color:var(--on);border-color:var(--mint);font-weight:600}</style>
+
+<section class="s" data-case="Case 2 · Multilaser" data-steps="5">
+  <div>
+    <span class="tag">Case 2 · Multilaser · Impacto</span>
+    <h2>O que mudou de fato</h2>
+    <p>Nas contas que eu acompanhava, a entrega ficou cerca de <b>15 pontos percentuais acima da média</b> da operação, e o ciclo de cada pedido ficou <b>8 a 9 horas mais curto</b>.</p>
+    <p class="q">Dado bom é o que chega a tempo de mudar a decisão.</p>
+  </div>
+  <div class="fig">
+    <p class="muted" style="margin:0">Desempenho de entrega</p>
+    <div class="hb"><span>Média</span><div><i style="--w:45%"></i></div><b>45%</b></div>
+    <div class="hb"><span>Minhas contas</span><div><i class="mint" style="--w:60%"></i></div><b>~60%</b></div>
+    <div class="big"><b>−8 a 9 h</b><span>no ciclo de cada pedido, com otimização do supply chain baseada em dados</span></div>
+  </div>
+</section>
+<style>.big{display:grid;gap:4px;background:var(--bg);border-radius:14px;padding:18px}.big b{font-family:'Space Grotesk';font-size:clamp(34px,5vw,52px);line-height:1}.big span{color:var(--soft)}</style>
+
+<!-- CASE 3 FIEA -->
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="1 2">
+  <div>
+    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Mapear e estruturar</span>
+    <h2>Como o job chegou</h2>
+    <p class="lead">A gerente comercial precisava convencer o SEBRAE, que financia programas como o Brasil Mais Produtivo, a ampliar as atividades econômicas atendidas.</p>
+    <p>Parque industrial pequeno, metas altas e um universo elegível que encolhia a cada ano. Sem novos segmentos, a meta não fechava.</p>
+    <p class="q">A pergunta real: onde estão os clientes que ainda não enxergamos?</p>
+  </div>
+  <div class="fig">
+    <div class="cards3">
+      <div><b>Quem decide</b><span>o SEBRAE, que precisava ser convencido</span></div>
+      <div><b>O que entregar</b><span>um estudo claro e defensável</span></div>
+      <div><b>A base</b><span>7.827 empresas no universo e o histórico comercial</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="3">
+  <div>
+    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Diagnosticar</span>
+    <h2>O funil comercial mostrou onde olhar</h2>
+    <p>De quase 13 mil empresas abordadas, 3% viraram clientes. Clique nas etapas para ver as taxas.</p>
+    <div class="tld" id="fund" style="background:var(--panel)"></div>
+  </div>
+  <div class="fig">
+    <div class="fun" id="fun"></div>
+    <p class="muted" style="margin:0">Fonte: histórico comercial do Sistema FIEA</p>
+  </div>
+</section>
+<style>.fun{display:grid;gap:12px}.fun button{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;text-align:left;background:none;border:0;padding:6px;border-radius:12px;cursor:pointer}.fun button.on{background:var(--bg)}.fun .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fun b{font-family:'Space Grotesk';font-size:clamp(26px,3.4vw,36px)}.fun .tr{height:30px;background:var(--bg);border-radius:8px;overflow:hidden}.fun .tr i{display:block;height:100%;width:0;background:var(--ink);border-radius:8px;transition:width 1s ease-out;min-width:6px}.fun button.on .tr i{background:var(--mintink)}.s.seen .fun .tr i{width:var(--w)}</style>
+
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="3">
+  <div>
+    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Diagnosticar</span>
+    <h2>O detalhe que mudou o método</h2>
+    <p>Cada ponto é um dos 371 clientes. Só <b>35</b> estavam no universo de prospecção pelo CNPJ. Cruzar por CNPJ deixaria 91% de fora.</p>
+    <p>Por isso cruzei por <b>perfil</b>: buscar empresas parecidas com quem já compra.</p>
+    <div class="seg" role="group" aria-label="Forma de cruzamento">
+      <button class="on" data-m="cnpj">Por CNPJ</button><button data-m="perfil">Por perfil</button>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="dots" id="dots" aria-label="371 clientes, 35 encontrados por CNPJ"></div>
+    <p class="muted" id="dotsl" style="margin:0"></p>
+  </div>
+</section>
+<style>.dots{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:4px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .4s}.dots i.hit{background:var(--ink)}.dots.perfil i{background:var(--mintink)}.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}.seg button{min-height:44px;padding:0 18px;border:0;background:none;cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg)}@media(max-width:600px){.dots{grid-template-columns:repeat(20,minmax(0,1fr))}}</style>
+
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="4">
+  <div>
+    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Resolver</span>
+    <h2>485 atividades sem nenhum cliente</h2>
+    <p>Cruzando o universo com quem já compra, apareceram 485 atividades econômicas recomendadas sem cliente atendido, e indústrias escondidas no CNAE secundário.</p>
+    <p>Para pontuar o potencial, escolhi uma regra transparente, não uma caixa-preta. Clique para comparar.</p>
+    <div class="seg" role="group" aria-label="Opção de modelo">
+      <button class="on" data-o="0">Regra ponderada</button><button data-o="1">Modelo supervisionado</button>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="big" style="background:var(--mint);color:var(--on)"><b>485</b><span style="color:var(--on)">atividades econômicas recomendadas sem nenhum cliente atendido</span></div>
+    <div class="tld" id="optd"></div>
+  </div>
+</section>
+
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="5">
+  <div>
+    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Impacto</span>
+    <h2>Do estudo à carteira de 2027</h2>
+    <p>O estudo virou o argumento para o SEBRAE ampliar o escopo e a carteira priorizada que virou o plano comercial de cada unidade para 2027.</p>
+    <p class="q">O melhor modelo é o que o cliente entende e usa.</p>
+  </div>
+  <div class="fig">
+    <p class="muted" style="margin:0">Quando o problema pede machine learning: modelo de risco de evasão de alunos (XGBoost + SHAP), no mesmo sistema</p>
+    <div class="hb"><span>Aleatório</span><div><i style="--w:20%"></i></div><b>20%</b></div>
+    <div class="hb"><span>Modelo</span><div><i class="mint" style="--w:75%"></i></div><b>~75%</b></div>
+    <p class="muted" style="margin:0">Casos de evasão encontrados olhando só os 20% de maior risco. AUC de 0,91 com validação temporal: treino no passado, teste no futuro.</p>
+  </div>
+</section>
+
+<!-- LABORATÓRIO -->
+<section class="s" data-case="Laboratório" data-steps="4">
+  <div>
+    <span class="tag">Laboratório · projetos de portfólio com bases públicas</span>
+    <h2>Por que escolhi X e não Y</h2>
+    <p>Dois projetos sobre comportamento do consumidor. Troque de projeto para ver a escolha técnica e o porquê.</p>
+    <div class="seg" role="group" aria-label="Projeto">
+      <button class="on" data-p="0">Sentimento de reviews</button><button data-p="1">Resposta a campanha</button>
+    </div>
+    <div class="tld" id="labd" style="background:var(--panel);margin-top:14px"></div>
+  </div>
+  <div class="fig" id="labf"></div>
+</section>
+
+<section class="s full" data-case="O que levo" data-steps="">
+  <div>
+    <span class="tag">O que levo para a No One</span>
+    <h2 style="max-width:22ch">O dado mostra onde. O comportamento explica por quê. O teste prova se funcionou.</h2>
+  </div>
+  <div class="trio">
+    <div><b>Onde</b><span>Funil, coorte, NPS e reclamações apontam onde o cliente trava e quem é afetado.</span></div>
+    <div><b>Por quê</b><span>A ciência comportamental dá a hipótese: esforço, inércia, hábito.</span></div>
+    <div class="mf"><b>Se funcionou</b><span>Teste A/B e grupo controle mostram o que mudou de verdade.</span></div>
+  </div>
+  <p class="muted">Wilton Costa · wiltonafa@gmail.com · linkedin.com/in/wiltonc · github.com/wiltonds</p>
+</section>
+<style>.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.trio div{background:var(--panel);border-radius:18px;padding:22px;display:grid;gap:8px}.trio b{font-family:'Space Grotesk';font-size:26px}.trio span{color:var(--soft)}.trio .mf{background:var(--mint)}.trio .mf b,.trio .mf span{color:var(--on)}@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}</style>
+
+</main>
+
+<footer class="foot">
+  <button id="prev" aria-label="Anterior">←</button>
+  <div class="bar"><i id="pb"></i></div>
+  <span class="count" id="cnt">1 / 1</span>
+  <button id="next" aria-label="Próximo">→</button>
+</footer>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const S=[...deck.querySelectorAll('.s')];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});};
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+const stepBtns=[...document.querySelectorAll('#steps button')];
+const upd=()=>{
+  const s=S[cur];s.classList.add('seen');
+  const c=s.dataset.case;document.getElementById('caseName').textContent=c||'Do dado à decisão';
+  const ks=s.dataset.steps.split(' ').filter(Boolean).map(Number);
+  stepBtns.forEach(b=>{const k=+b.dataset.k;b.classList.toggle('on',ks.includes(k));b.disabled=!c||!S.some(x=>x.dataset.case===c&&x.dataset.steps.split(' ').includes(String(k)))});
+  document.getElementById('pb').style.width=((cur+1)/S.length*100)+'%';
+  document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;
+};
+stepBtns.forEach(b=>b.onclick=()=>{const c=S[cur].dataset.case,k=+b.dataset.k;const t=S.findIndex(x=>x.dataset.case===c&&x.dataset.steps.split(' ').includes(String(k)));if(t>=0)go(t)});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){cur=S.indexOf(e.target);upd()}})},{root:deck,threshold:[.6]});
+S.forEach(s=>io.observe(s));upd();
+
+/* Tutumalu timeline */
+const T=[
+ ['Mapear o mercado','Fiz web scraping de lojas de artesanato nos EUA, limpei e organizei os dados e fiz análise estatística para entender onde estavam e qual era o perfil do cliente ideal.'],
+ ['Medir o cliente','Acompanhei aquisição e retenção e calculei o valor de cada loja no tempo (CLV: ticket médio × frequência de reposição × tempo de relacionamento). Por que uma fórmula simples e não um modelo probabilístico: base pequena, B2B com reposição regular, e o time precisava entender.'],
+ ['Testar canais','No Facebook, combinei mídia paga e orgânico em grupos de artesanato e fiz testes A/B de mensagem e público. Com pouco volume, testava diferenças grandes, porque diferenças pequenas não aparecem com significância estatística.'],
+ ['Focar','Concentrei o esforço nos perfis de loja com mais recompra. Lente comportamental: recompra é hábito, e um lojista que passa do intervalo normal sem pedir é sinal de risco.']];
+const tld=document.getElementById('tld');const tb=[...document.querySelectorAll('#tl button')];
+const tshow=i=>{tb.forEach((b,j)=>b.classList.toggle('on',j===i));tld.innerHTML='<h3>'+T[i][0]+'</h3><p>'+T[i][1]+'</p>'};
+tb.forEach((b,i)=>b.onclick=()=>tshow(i));tshow(0);
+
+/* Multilaser flow */
+const F=[
+ ['SAP e Data Warehouse','Onde o dado nascia: vendas, pedidos, portfólio. Rico, mas longe de quem decidia.'],
+ ['Pipelines','Construí e mantive pipelines do SAP e do Data Warehouse para negócio, produto e inteligência de mercado. O dado passou a chegar atualizado, sem extração manual.'],
+ ['Cruzamento','Juntei dados de mercado, de vendas e de comportamento digital para apoiar novos canais (site, marketplaces, e-commerce) e decisões de portfólio.'],
+ ['IA e automação','Apliquei IA generativa e automação em propostas comerciais e na inteligência de mercado, com revisão humana antes de sair.'],
+ ['Quem decide','Comercial, produto e inteligência de mercado com o dado na mão, e o supply chain otimizado com dados para encurtar o ciclo do pedido.']];
+const fd=document.getElementById('flowd');const fb=[...document.querySelectorAll('#flow button')];
+const fshow=i=>{fb.forEach((b,j)=>b.classList.toggle('on',j===i));fd.innerHTML='<h3>'+F[i][0]+'</h3><p>'+F[i][1]+'</p>'};
+fb.forEach((b,i)=>b.onclick=()=>fshow(i));fshow(0);
+
+/* FIEA funnel */
+const FU=[['Empresas abordadas',12810],['Receberam proposta',2080],['Viraram clientes',371]];
+const fun=document.getElementById('fun'),fund=document.getElementById('fund');
+fun.innerHTML=FU.map((r,i)=>'<button data-i="'+i+'"><span class="row"><span>'+r[0]+'</span><b>'+r[1].toLocaleString('pt-BR')+'</b></span><span class="tr"><i style="--w:'+Math.max(r[1]/FU[0][1]*100,1)+'%"></i></span></button>').join('');
+const fdesc=i=>{const r=FU[i];if(i===0)return '<h3>Ponto de partida</h3><p>Todo o histórico de abordagens comerciais: o tamanho real do esforço.</p>';const p=(r[1]/FU[i-1][1]*100).toFixed(0),t=(r[1]/FU[0][1]*100).toFixed(1).replace('.',',');return '<h3>'+p+'% da etapa anterior</h3><p>'+t+'% de todas as empresas abordadas. '+(i===2?'Por empresa única, a demanda era liderada por saúde e segurança do trabalho (232 de 371), depois Brasil Mais Produtivo (133) e Cresce Indústria (110).':'A maior perda acontece antes da proposta: o lugar certo para olhar o perfil de quem avança.')+'</p>'};
+const fb2=[...fun.querySelectorAll('button')];
+const fsel=i=>{fb2.forEach((b,j)=>b.classList.toggle('on',j===i));fund.innerHTML=fdesc(i)};
+fb2.forEach((b,i)=>b.onclick=()=>fsel(i));fsel(2);
+
+/* Dots 371 / 35 */
+const dots=document.getElementById('dots'),dl=document.getElementById('dotsl');
+dots.innerHTML=Array.from({length:371},()=>'<i></i>').join('');
+const hits=[...dots.querySelectorAll('i')];
+for(let k=0;k<35;k++)hits[Math.round(k*370/34)].classList.add('hit');
+const mode=m=>{dots.classList.toggle('perfil',m==='perfil');dl.textContent=m==='perfil'?'Por perfil: todos os 371 clientes viram referência para achar empresas parecidas no universo.':'Por CNPJ: só 35 dos 371 clientes (9%) aparecem no universo de prospecção.'};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));mode(b.dataset.m)});mode('cnpj');
+
+/* Opção de modelo */
+const O=[['Regra ponderada (escolhida)','Cada empresa ganha uma nota pela semelhança com quem já compra, com pesos visíveis. Defensável na controladoria e com pesos que a gerente comercial pode ajustar. Para segmentar a base, RFM em quintis sobre 2.461 empresas: o comercial entende na hora e cada grupo já sugere uma ação.'],
+ ['Modelo supervisionado (descartado aqui)','Poderia pontuar melhor, mas seria uma caixa-preta para quem precisava ser convencido, o SEBRAE, e para quem aprova, a controladoria. Uso ML quando o problema pede, como no modelo de evasão.']];
+const od=document.getElementById('optd');
+const oshow=i=>{document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',+x.dataset.o===i));od.innerHTML='<h3>'+O[i][0]+'</h3><p>'+O[i][1]+'</p>'};
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>oshow(+b.dataset.o));oshow(0);
+
+/* Laboratório */
+const L=[
+ {d:'<h3>TF-IDF e não Word2Vec do zero</h3><p>1.000 avaliações reais da Amazon (base acadêmica, Kotzias et al., 2015). Mesma regressão logística nas duas, para a comparação ser justa. Com pouco texto, embeddings treinados do zero não aprendem o suficiente; em produção eu usaria embeddings pré-treinados ou um LLM. É a base para classificar reclamações e NPS por tema.</p>',
+  f:[['TF-IDF',80.5,'80,5%',1],['Word2Vec do zero',65,'65%',0]],t:'Acurácia no teste'},
+ {d:'<h3>Recall e F1, não acurácia</h3><p>Base pública com cerca de 2.200 clientes. Quem responde à campanha é minoria, então a acurácia esconde justamente esse cliente. Com SMOTE para equilibrar as classes, o recall de quem responde subiu. A métrica certa depende da capacidade da campanha e do custo de contatar quem não responde; para provar retorno, teste com grupo controle.</p>',
+  f:[['Antes do SMOTE',34,'0,34',0],['Depois do SMOTE',61,'0,61',1]],t:'Recall de quem responde'}];
+const ld=document.getElementById('labd'),lf=document.getElementById('labf');
+const lshow=i=>{document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',+x.dataset.p===i));ld.innerHTML=L[i].d;
+ lf.innerHTML='<p class="muted" style="margin:0">'+L[i].t+'</p>'+L[i].f.map(r=>'<div class="hb"><span>'+r[0]+'</span><div><i class="'+(r[3]?'mint':'')+'" style="--w:'+r[1]+'%"></i></div><b>'+r[2]+'</b></div>').join('')+'<p class="muted" style="margin:0">Fonte: repositórios no github.com/wiltonds</p>';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>lf.closest('.s').classList.add('seen')));};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{lf.closest('.s').classList.remove('seen');lshow(+b.dataset.p)});lshow(0);
+}
+</script>
+</body>
+</html>
