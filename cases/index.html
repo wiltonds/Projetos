@@ -50,8 +50,8 @@ button{font:inherit;color:inherit}
 <style>
 .deck{position:fixed;inset:64px 0 64px 0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.s{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(18px,3vh,40px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,48px);align-content:start;align-content:safe center}
-.s.full{grid-template-columns:minmax(0,1fr);row-gap:14px}
+.s{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(18px,3vh,40px) max(5vw,16px);display:flex;flex-direction:column}.s>.in{margin:auto 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,48px);align-items:center}
+.s.full>.in{grid-template-columns:minmax(0,1fr);row-gap:14px;align-items:start}
 .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--mintink);margin-bottom:12px}
 .s h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:14px}
 .s p{max-width:60ch;margin:0 0 12px}
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit}
 .muted{color:var(--soft);font-size:14px}
 .fig{background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
 .q{border-left:6px solid var(--mint);padding:6px 0 6px 16px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:22px;line-height:1.25;margin-top:18px}
-@media(max-width:820px){.s{grid-template-columns:minmax(0,1fr);align-content:start}}
+@media(max-width:820px){.s>.in{grid-template-columns:minmax(0,1fr);align-items:start}}
 .foot{position:fixed;inset:auto 0 0 0;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,14px);border-top:1px solid var(--line);background:var(--bg)}
 .foot button{min-height:44px;min-width:44px;border:1px solid var(--line);background:none;border-radius:12px;padding:0 16px;cursor:pointer}
 .bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
@@ -69,7 +69,7 @@ button{font:inherit;color:inherit}
 <style>.dxs{display:grid;gap:8px}.dx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.5fr) minmax(0,2.4fr);gap:16px;align-items:start;background:var(--panel);border-radius:12px;padding:11px 16px;font-size:15px;line-height:1.4}.dx.dh{background:none;padding:0 18px;font-size:13px;color:var(--soft);font-weight:600}.dk{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}.dy{background:var(--mint);color:var(--on);border-radius:8px;padding:4px 10px;font-weight:600;justify-self:start}.dn{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--soft)}.dw{color:var(--ink)}@media(max-width:820px){.dx{grid-template-columns:minmax(0,1fr)}.dx.dh{display:none}.dk{font-size:18px}}</style>
 <main class="deck" id="deck">
 
-<section class="s" data-case="" data-steps="" id="inicio" style="grid-template-columns:minmax(0,6fr) minmax(0,6fr)">
+<section class="s" data-case="" data-steps="" id="inicio"><div class="in" style="grid-template-columns:minmax(0,6fr) minmax(0,6fr)">
   <div>
     <h1 style="font-size:clamp(44px,7vw,84px);margin-bottom:20px">Do dado à decisão</h1>
     <p class="lead">Três cases reais, contados do jeito que eu trabalho: do pedido que chega vago até a decisão medida.</p>
@@ -84,11 +84,11 @@ button{font:inherit;color:inherit}
       <li><b>Impacto</b>: a decisão aconteceu? o que mudou?</li>
     </ol>
   </div>
-</section>
+</div></section>
 <style>.m{margin:0;padding-left:22px;display:grid;gap:10px;font-size:17px}.m b{font-family:'Space Grotesk',Arial,sans-serif}</style>
 
 <!-- CASE 1 TUTUMALU -->
-<section class="s" data-case="Case 1 · Tutumalu" data-steps="1 2">
+<section class="s" data-case="Case 1 · Tutumalu" data-steps="1 2"><div class="in">
   <div>
     <span class="tag">Case 1 · Tutumalu · Mapear e estruturar</span>
     <h2>Como o job chegou</h2>
@@ -104,10 +104,10 @@ button{font:inherit;color:inherit}
       <div><b>Canal único</b><span>Facebook como porta de entrada</span></div>
     </div>
   </div>
-</section>
+</div></section>
 <style>.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cards3 div{background:var(--bg);border-radius:14px;padding:16px;display:grid;gap:6px}.cards3 b{font-family:'Space Grotesk',Arial,sans-serif;font-size:18px}.cards3 span{color:var(--soft);font-size:15px}@media(max-width:600px){.cards3{grid-template-columns:minmax(0,1fr)}}</style>
 
-<section class="s" data-case="Case 1 · Tutumalu" data-steps="3 4">
+<section class="s" data-case="Case 1 · Tutumalu" data-steps="3 4"><div class="in">
   <div>
     <span class="tag">Case 1 · Tutumalu · Diagnosticar e resolver</span>
     <h2>O insight: o valor está na recompra</h2>
@@ -122,19 +122,19 @@ button{font:inherit;color:inherit}
     </div>
     <div class="tld" id="tld"></div>
   </div>
-</section>
+</div></section>
 <style>.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tl button{min-height:56px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:15px;padding:8px}.tl button.on{background:var(--ink);color:var(--bg)}.tld{background:var(--bg);border-radius:14px;padding:20px;min-height:150px}.tld h3{font-size:22px;margin-bottom:8px}@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}</style>
 
-<section class="s full" data-case="Case 1 · Tutumalu" data-steps="4">
+<section class="s full" data-case="Case 1 · Tutumalu" data-steps="4"><div class="in">
   <div>
     <span class="tag">Case 1 · Tutumalu · Por trás da solução</span>
     <h2>Por que escolhi X e não Y</h2>
   </div>
   <div class="dxs"><div class="dx dh"><span>Decisão</span><span>Escolhi</span><span>Em vez de</span><span>Por quê</span></div><div class="dx"><span class="dk">Conhecer o mercado</span><span class="dy">Web scraping e análise estatística das lojas nos EUA</span><span class="dn">Escolher lojista pela intuição</span><span class="dw">Com pouca verba, cada contato precisava ir para o perfil certo</span></div><div class="dx"><span class="dk">Valor do cliente</span><span class="dy">CLV: ticket × frequência × tempo de relação</span><span class="dn">Olhar só o primeiro pedido</span><span class="dw">O valor estava na recompra, não na primeira compra</span></div><div class="dx"><span class="dk">Canal</span><span class="dy">Mídia paga e orgânico em grupos de artesanato</span><span class="dn">Só mídia paga</span><span class="dw">Nos grupos, os donos de loja já conversavam e confiavam uns nos outros</span></div><div class="dx"><span class="dk">Site</span><span class="dy">Testes A/B de botões, fotos, criativos e funcionalidades</span><span class="dn">Mudar o site por opinião</span><span class="dw">A versão que converte mais decide, não o gosto de quem desenha</span></div></div>
   
-</section>
+</div></section>
 
-<section class="s" data-case="Case 1 · Tutumalu" data-steps="5">
+<section class="s" data-case="Case 1 · Tutumalu" data-steps="5"><div class="in">
   <div>
     <span class="tag">Case 1 · Tutumalu · Impacto</span>
     <h2>De 2 para 25 lojistas em 8 meses</h2>
@@ -147,11 +147,11 @@ button{font:inherit;color:inherit}
     <div class="hb"><span>8 meses</span><div><i class="mint" style="--w:100%"></i></div><b>25</b></div>
     <div class="big"><b>+23 lojistas</b><span>em 8 meses, cerca de 3 novos contratos por mês, saindo de uma base de 2</span></div>
   </div>
-</section>
+</div></section>
 <style>.hb{display:grid;grid-template-columns:92px minmax(0,1fr) 72px;align-items:center;gap:12px}.hb>div{height:36px;background:var(--bg);border-radius:8px;overflow:hidden}.hb i{display:block;height:100%;width:0;background:var(--ink);border-radius:8px;transition:width 1s ease-out}.hb i.mint{background:var(--mint)}.s.seen .hb i{width:var(--w)}.hb b{font-family:'Space Grotesk',Arial,sans-serif;font-size:22px;text-align:right;white-space:nowrap}.hb span{font-size:15px}</style>
 
 <!-- CASE 2 MULTILASER -->
-<section class="s" data-case="Case 2 · Multilaser" data-steps="1 2">
+<section class="s" data-case="Case 2 · Multilaser" data-steps="1 2"><div class="in">
   <div>
     <span class="tag">Case 2 · Multilaser · Mapear e estruturar</span>
     <h2>Como o job chegou</h2>
@@ -167,9 +167,9 @@ button{font:inherit;color:inherit}
       <div><b>A régua</b><span>resolver dentro da política de devolução, sem atalhos</span></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="s" data-case="Case 2 · Multilaser" data-steps="3 4">
+<section class="s" data-case="Case 2 · Multilaser" data-steps="3 4"><div class="in">
   <div>
     <span class="tag">Case 2 · Multilaser · Diagnosticar e resolver</span>
     <h2>A jornada do cliente, do dia 0 à solução</h2>
@@ -185,19 +185,19 @@ button{font:inherit;color:inherit}
     </div>
     <div class="tld" id="flowd"></div>
   </div>
-</section>
+</div></section>
 <style>.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow button{flex:1 1 130px;min-height:60px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-size:15px;padding:8px}.flow button.warn{border:2px dashed var(--ink)}.flow button.on{background:var(--mint);color:var(--on);border-color:var(--mint);font-weight:600}</style>
 
-<section class="s full" data-case="Case 2 · Multilaser" data-steps="4">
+<section class="s full" data-case="Case 2 · Multilaser" data-steps="4"><div class="in">
   <div>
     <span class="tag">Case 2 · Multilaser · Por trás da solução</span>
     <h2>Por que escolhi X e não Y</h2>
   </div>
   <div class="dxs"><div class="dx dh"><span>Decisão</span><span>Escolhi</span><span>Em vez de</span><span>Por quê</span></div><div class="dx"><span class="dk">Escopo</span><span class="dy">A jornada inteira, do dia 0 à solução</span><span class="dn">Atacar só a etapa de devolução</span><span class="dw">O atraso estava nas etapas entre a central e a logística, não na devolução</span></div><div class="dx"><span class="dk">Fontes</span><span class="dy">Chamados, canais de contato e reclamações do site, cruzados</span><span class="dn">Olhar um canal por vez</span><span class="dw">O mesmo problema entrava por vários canais; isolado, cada um parecia menor</span></div><div class="dx"><span class="dk">Estrutura</span><span class="dy">Visão omnichannel, com a central e a TI</span><span class="dn">Cada canal com seu próprio registro</span><span class="dw">Sem rastrear o caso de ponta a ponta, não dá para achar onde ele para</span></div><div class="dx"><span class="dk">Métrica</span><span class="dy">Horas até o cliente ter uma solução</span><span class="dn">Só contar reclamações</span><span class="dw">Tempo é o que o cliente sente; o volume de reclamação vem depois</span></div></div>
   
-</section>
+</div></section>
 
-<section class="s" data-case="Case 2 · Multilaser" data-steps="5">
+<section class="s" data-case="Case 2 · Multilaser" data-steps="5"><div class="in">
   <div>
     <span class="tag">Case 2 · Multilaser · Impacto</span>
     <h2>De 2 a 3 dias para 12 a 18 horas</h2>
@@ -211,10 +211,10 @@ button{font:inherit;color:inherit}
     <div class="big"><b>~75% menos</b><span>nas duas pontas: 48 h para 12 h e 72 h para 18 h</span></div>
     <p class="muted" style="margin:0"><b>Como medimos:</b> antes, pelos chamados abertos e canais de contato da central de atendimento e pelos relatos de reclamação no site. Depois, pelas ferramentas que implementamos com a central e a TI, que passaram a rastrear a jornada inteira.</p>
   </div>
-</section>
+</div></section>
 
 <!-- CASE 3 FIEA -->
-<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="1 2">
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="1 2"><div class="in">
   <div>
     <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Mapear e estruturar</span>
     <h2>Como o job chegou</h2>
@@ -229,9 +229,9 @@ button{font:inherit;color:inherit}
       <div><b>A entrega</b><span>uma metodologia de mercado e segmentação por solução</span></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="3">
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="3"><div class="in">
   <div>
     <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Diagnosticar</span>
     <h2>O tamanho do mercado, em camadas</h2>
@@ -242,10 +242,10 @@ button{font:inherit;color:inherit}
     <div class="mk" id="mk"></div>
     <p class="muted" style="margin:0">Indústrias de Alagoas na base: 15.400, das quais 1.904 já são clientes (12%).</p>
   </div>
-</section>
+</div></section>
 <style>.mk{display:grid;gap:10px}.mk button{display:grid;gap:6px;text-align:left;background:none;border:0;padding:8px;border-radius:12px;cursor:pointer}.mk button.on{background:var(--bg)}.mk .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.mk .row span{font-size:15px}.mk b{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(24px,3.2vw,34px);white-space:nowrap}.mk .tr{height:28px;background:var(--bg);border-radius:8px;overflow:hidden}.mk .tr i{display:block;height:100%;width:0;min-width:8px;background:var(--ink);border-radius:8px;transition:width 1s ease-out}.mk button.on .tr i{background:var(--mintink)}.s.seen .mk .tr i{width:var(--w)}</style>
 
-<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="4">
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="4"><div class="in">
   <div>
     <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Resolver</span>
     <h2>Segmentação por solução, testada no futuro</h2>
@@ -256,18 +256,18 @@ button{font:inherit;color:inherit}
     <div class="tld" id="pnd" style="background:var(--panel);margin-top:14px"></div>
   </div>
   <div class="fig" id="pnf"></div>
-</section>
+</div></section>
 
-<section class="s full" data-case="Case 3 · Sistema FIEA" data-steps="4">
+<section class="s full" data-case="Case 3 · Sistema FIEA" data-steps="4"><div class="in">
   <div>
     <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Por trás da solução</span>
     <h2>Por que escolhi X e não Y</h2>
   </div>
   <div class="dxs"><div class="dx dh"><span>Decisão</span><span>Escolhi</span><span>Em vez de</span><span>Por quê</span></div><div class="dx"><span class="dk">Base</span><span class="dy">Base única por CNPJ raiz: Receita, DW e propostas desde 2018</span><span class="dn">Relatórios separados por sistema</span><span class="dw">Sem ela, a mesma empresa aparecia como várias e o mercado ficava distorcido</span></div><div class="dx"><span class="dk">Variáveis do modelo</span><span class="dy">Só dado público: atividade, porte, cidade, capital, filiais e idade</span><span class="dn">Dados internos do relacionamento</span><span class="dw">Precisa pontuar quem nunca comprou, e para elas só existe dado público</span></div><div class="dx"><span class="dk">Validação</span><span class="dy">Temporal: treino até um corte, teste com quem comprou depois</span><span class="dn">Validação aleatória</span><span class="dw">Mede o que importa: acertar quem vai comprar no futuro</span></div><div class="dx"><span class="dk">Papel da IA</span><span class="dy">Regras auditáveis escolhem o produto; a IA só escreve a abordagem</span><span class="dn">Deixar a IA escolher o que vender</span><span class="dw">A recomendação precisa ser explicável; a IA nunca inventa produto ou número</span></div></div>
   <p class="muted">Proteção de dados: CPF retirado de todo arquivo público; contatos e valores nunca vão para o repositório.</p>
-</section>
+</div></section>
 
-<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="5">
+<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="5"><div class="in">
   <div>
     <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Impacto</span>
     <h2>Do mercado ao plano comercial</h2>
@@ -283,10 +283,10 @@ button{font:inherit;color:inherit}
     </div>
     <p class="muted" style="margin:0">Dados públicos e de clientes protegidos pela LGPD: contato e CPF nunca saem da máquina local.</p>
   </div>
-</section>
+</div></section>
 <style>.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kp div{background:var(--bg);border-radius:14px;padding:18px;display:grid;gap:4px}.kp b{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(28px,4vw,42px);line-height:1}.kp span{color:var(--soft);font-size:15px}</style>
 
-<section class="s full" data-case="O que levo" data-steps="">
+<section class="s full" data-case="O que levo" data-steps=""><div class="in">
   <div>
     <span class="tag">O que levo para a No One</span>
     <h2 style="max-width:22ch">O dado mostra onde. O comportamento explica por quê. O teste prova se funcionou.</h2>
@@ -297,7 +297,7 @@ button{font:inherit;color:inherit}
     <div class="mf"><b>Se funcionou</b><span>Teste A/B e grupo controle mostram o que mudou de verdade.</span></div>
   </div>
   <p class="muted">Wilton Costa · wiltonafa@gmail.com · linkedin.com/in/wiltonc · github.com/wiltonds</p>
-</section>
+</div></section>
 <style>.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.trio div{background:var(--panel);border-radius:18px;padding:22px;display:grid;gap:8px}.trio b{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px}.trio span{color:var(--soft)}.trio .mf{background:var(--mint)}.trio .mf b,.trio .mf span{color:var(--on)}@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}</style>
 
 </main>
