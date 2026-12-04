@@ -198,82 +198,66 @@ button{font:inherit;color:inherit}
 <!-- CASE 3 FIEA -->
 <section class="s" data-case="Case 3 · Sistema FIEA" data-steps="1 2">
   <div>
-    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Mapear e estruturar</span>
+    <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Mapear e estruturar</span>
     <h2>Como o job chegou</h2>
-    <p class="lead">A gerente comercial precisava convencer o SEBRAE, que financia programas como o Brasil Mais Produtivo, a ampliar as atividades econômicas atendidas.</p>
-    <p>Parque industrial pequeno, metas altas e um universo elegível que encolhia a cada ano. Sem novos segmentos, a meta não fechava.</p>
-    <p class="q">A pergunta real: onde estão os clientes que ainda não enxergamos?</p>
+    <p class="lead">O comercial não tinha visão macro do mercado. Não existia inteligência de mercado integrada aos dados da casa.</p>
+    <p>Diretores e gerentes precisavam saber o tamanho do mercado, quanto já atendiam e por onde começar, e os consultores precisavam saber quem procurar e com qual solução.</p>
+    <p class="q">A pergunta real: qual é o nosso mercado, quanto dele já é nosso e por onde crescer?</p>
   </div>
   <div class="fig">
     <div class="cards3">
-      <div><b>Quem decide</b><span>o SEBRAE, que precisava ser convencido</span></div>
-      <div><b>O que entregar</b><span>um estudo claro e defensável</span></div>
-      <div><b>A base</b><span>7.827 empresas no universo e o histórico comercial</span></div>
+      <div><b>Quem pedia</b><span>diretoria, gerentes e o time comercial</span></div>
+      <div><b>O gargalo</b><span>dado espalhado: Receita Federal, Data Warehouse, propostas e CRM</span></div>
+      <div><b>A entrega</b><span>uma metodologia de mercado e segmentação por solução</span></div>
     </div>
   </div>
 </section>
 
 <section class="s" data-case="Case 3 · Sistema FIEA" data-steps="3">
   <div>
-    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Diagnosticar</span>
-    <h2>O funil comercial mostrou onde olhar</h2>
-    <p>De quase 13 mil empresas abordadas, 3% viraram clientes.</p>
-    <div class="tld" id="fund" style="background:var(--panel)"></div>
+    <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Diagnosticar</span>
+    <h2>O tamanho do mercado, em camadas</h2>
+    <p>Juntei Receita Federal, Data Warehouse e o histórico de propostas desde 2018 numa base única, por CNPJ, e organizei o mercado em três camadas para a gestão.</p>
+    <div class="tld" id="mkd" style="background:var(--panel)"></div>
   </div>
   <div class="fig">
-    <div class="fun" id="fun"></div>
-    <p class="muted" style="margin:0">Fonte: histórico comercial do Sistema FIEA</p>
+    <div class="mk" id="mk"></div>
+    <p class="muted" style="margin:0">Indústrias de Alagoas na base: 15.400, das quais 1.904 já são clientes (12%).</p>
   </div>
 </section>
-<style>.fun{display:grid;gap:12px}.fun button{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;text-align:left;background:none;border:0;padding:6px;border-radius:12px;cursor:pointer}.fun button.on{background:var(--bg)}.fun .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fun b{font-family:'Space Grotesk';font-size:clamp(26px,3.4vw,36px)}.fun .tr{height:30px;background:var(--bg);border-radius:8px;overflow:hidden}.fun .tr i{display:block;height:100%;width:0;background:var(--ink);border-radius:8px;transition:width 1s ease-out;min-width:6px}.fun button.on .tr i{background:var(--mintink)}.s.seen .fun .tr i{width:var(--w)}</style>
-
-<section class="s" data-case="Case 3 · Sistema FIEA" data-steps="3">
-  <div>
-    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Diagnosticar</span>
-    <h2>O detalhe que mudou o método</h2>
-    <p>Cada ponto é um dos 371 clientes. Só <b>35</b> estavam no universo de prospecção pelo CNPJ. Cruzar por CNPJ deixaria 91% de fora.</p>
-    <p>Por isso cruzei por <b>perfil</b>: buscar empresas parecidas com quem já compra.</p>
-    <div class="seg" role="group" aria-label="Forma de cruzamento">
-      <button class="on" data-m="cnpj">Por CNPJ</button><button data-m="perfil">Por perfil</button>
-    </div>
-  </div>
-  <div class="fig">
-    <div class="dots" id="dots" aria-label="371 clientes, 35 encontrados por CNPJ"></div>
-    <p class="muted" id="dotsl" style="margin:0"></p>
-  </div>
-</section>
-<style>.dots{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:4px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .4s}.dots i.hit{background:var(--ink)}.dots.perfil i{background:var(--mintink)}.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}.seg button{min-height:44px;padding:0 18px;border:0;background:none;cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg)}@media(max-width:600px){.dots{grid-template-columns:repeat(20,minmax(0,1fr))}}</style>
+<style>.mk{display:grid;gap:10px}.mk button{display:grid;gap:6px;text-align:left;background:none;border:0;padding:8px;border-radius:12px;cursor:pointer}.mk button.on{background:var(--bg)}.mk .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.mk .row span{font-size:15px}.mk b{font-family:'Space Grotesk';font-size:clamp(24px,3.2vw,34px);white-space:nowrap}.mk .tr{height:28px;background:var(--bg);border-radius:8px;overflow:hidden}.mk .tr i{display:block;height:100%;width:0;min-width:8px;background:var(--ink);border-radius:8px;transition:width 1s ease-out}.mk button.on .tr i{background:var(--mintink)}.s.seen .mk .tr i{width:var(--w)}</style>
 
 <section class="s" data-case="Case 3 · Sistema FIEA" data-steps="4">
   <div>
-    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Resolver</span>
-    <h2>485 atividades sem nenhum cliente</h2>
-    <p>Cruzando o universo com quem já compra, apareceram 485 atividades econômicas recomendadas sem cliente atendido, e indústrias escondidas no CNAE secundário.</p>
-    <p>Para pontuar o potencial, escolhi uma regra transparente, não uma caixa-preta.</p>
-    <div class="seg" role="group" aria-label="Opção de modelo">
-      <button class="on" data-o="0">Regra ponderada</button><button data-o="1">Modelo supervisionado</button>
+    <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Resolver</span>
+    <h2>Segmentação por solução, testada no futuro</h2>
+    <p>Para cada negócio, um modelo dá a cada empresa uma nota de semelhança com quem já compra aquela solução. Treinei com dados até um corte e medi contra quem comprou depois.</p>
+    <div class="seg" role="group" aria-label="Negócio">
+      <button class="on" data-n="0">SSI</button><button data-n="1">STI</button><button data-n="2">EP</button>
     </div>
+    <div class="tld" id="pnd" style="background:var(--panel);margin-top:14px"></div>
   </div>
-  <div class="fig">
-    <div class="big" style="background:var(--mint);color:var(--on)"><b>485</b><span style="color:var(--on)">atividades econômicas recomendadas sem nenhum cliente atendido</span></div>
-    <div class="tld" id="optd"></div>
-  </div>
+  <div class="fig" id="pnf"></div>
 </section>
 
 <section class="s" data-case="Case 3 · Sistema FIEA" data-steps="5">
   <div>
-    <span class="tag">Case 3 · Sistema FIEA/SENAI-AL · Impacto</span>
-    <h2>Do estudo à carteira de 2027</h2>
-    <p>O estudo virou o argumento para o SEBRAE ampliar o escopo e a carteira priorizada que virou o plano comercial de cada unidade para 2027.</p>
-    <p class="q">O melhor modelo é o que o cliente entende e usa.</p>
+    <span class="tag">Case 3 · Sistema FIEA/SESI/SENAI-AL · Impacto</span>
+    <h2>Do mercado ao plano comercial</h2>
+    <p>A metodologia virou um painel que o comercial usa direto: quem já é cliente, quem parou de comprar, quem procurar e em qual unidade, com o motivo de cada recomendação.</p>
+    <p class="q">A nota não é previsão de venda: é a ordem de procura. E todo número tem origem.</p>
   </div>
   <div class="fig">
-    <p class="muted" style="margin:0">Quando o problema pede machine learning: modelo de risco de evasão de alunos (XGBoost + SHAP), no mesmo sistema</p>
-    <div class="hb"><span>Aleatório</span><div><i style="--w:20%"></i></div><b>20%</b></div>
-    <div class="hb"><span>Modelo</span><div><i class="mint" style="--w:75%"></i></div><b>~75%</b></div>
-    <p class="muted" style="margin:0">Casos de evasão encontrados olhando só os 20% de maior risco. AUC de 0,91 com validação temporal: treino no passado, teste no futuro.</p>
+    <div class="kp">
+      <div><b>87.872</b><span>empresas de Alagoas pontuadas</span></div>
+      <div><b>0,886</b><span>AUC do modelo de potencial</span></div>
+      <div><b>2.093</b><span>empresas de prioridade alta para começar</span></div>
+      <div><b>2027</b><span>carteira distribuída por unidade e plano comercial</span></div>
+    </div>
+    <p class="muted" style="margin:0">Dados públicos e de clientes protegidos pela LGPD: contato e CPF nunca saem da máquina local.</p>
   </div>
 </section>
+<style>.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kp div{background:var(--bg);border-radius:14px;padding:18px;display:grid;gap:4px}.kp b{font-family:'Space Grotesk';font-size:clamp(28px,4vw,42px);line-height:1}.kp span{color:var(--soft);font-size:15px}</style>
 
 <!-- LABORATÓRIO -->
 <section class="s" data-case="Laboratório" data-steps="4">
@@ -355,29 +339,24 @@ const fd=document.getElementById('flowd');const fb=[...document.querySelectorAll
 const fshow=i=>{fb.forEach((b,j)=>b.classList.toggle('on',j===i));fd.innerHTML='<h3>'+F[i][0]+'</h3><p>'+F[i][1]+'</p>'};
 fb.forEach((b,i)=>b.onclick=()=>fshow(i));fshow(0);
 
-/* FIEA funnel */
-const FU=[['Empresas abordadas',12810],['Receberam proposta',2080],['Viraram clientes',371]];
-const fun=document.getElementById('fun'),fund=document.getElementById('fund');
-fun.innerHTML=FU.map((r,i)=>'<button data-i="'+i+'"><span class="row"><span>'+r[0]+'</span><b>'+r[1].toLocaleString('pt-BR')+'</b></span><span class="tr"><i style="--w:'+Math.max(r[1]/FU[0][1]*100,1)+'%"></i></span></button>').join('');
-const fdesc=i=>{const r=FU[i];if(i===0)return '<h3>Ponto de partida</h3><p>Todo o histórico de abordagens comerciais: o tamanho real do esforço.</p>';const p=(r[1]/FU[i-1][1]*100).toFixed(0),t=(r[1]/FU[0][1]*100).toFixed(1).replace('.',',');return '<h3>'+p+'% da etapa anterior</h3><p>'+t+'% de todas as empresas abordadas. '+(i===2?'Por empresa única, a demanda era liderada por saúde e segurança do trabalho (232 de 371), depois Brasil Mais Produtivo (133) e Cresce Indústria (110).':'A maior perda acontece antes da proposta: o lugar certo para olhar o perfil de quem avança.')+'</p>'};
-const fb2=[...fun.querySelectorAll('button')];
-const fsel=i=>{fb2.forEach((b,j)=>b.classList.toggle('on',j===i));fund.innerHTML=fdesc(i)};
-fb2.forEach((b,i)=>b.onclick=()=>fsel(i));fsel(2);
+/* FIEA mercado em camadas */
+const MK=[['TAM · universo','Empresas ativas de Alagoas',87872,'<h3>TAM: o universo</h3><p>Todas as empresas ativas de Alagoas que podem ser atendidas: indústrias e não indústrias, sem MEI optante e sem órgãos públicos, condomínios e entidades.</p>'],
+ ['SAM · com potencial','Parecidas com quem já compra',8093,'<h3>SAM: o mercado com potencial</h3><p>Empresas sem relacionamento cuja nota de semelhança com nossos clientes é média, alta ou muito alta. Em "muito alto", 30% ou mais das empresas parecidas já compram.</p>'],
+ ['SOM · prioridade','Alta e muito alta',2093,'<h3>SOM: por onde começar</h3><p>As empresas de prioridade alta e muito alta, já distribuídas pela unidade SESI/SENAI responsável. É a lista que o comercial ataca primeiro.</p>']];
+const mk=document.getElementById('mk'),mkd=document.getElementById('mkd');
+mk.innerHTML=MK.map((r,i)=>'<button data-i="'+i+'"><span class="row"><span><b style="font-size:18px">'+r[0]+'</b><br><span class="muted">'+r[1]+'</span></span><b>'+r[2].toLocaleString('pt-BR')+'</b></span><span class="tr"><i style="--w:'+Math.max(r[2]/MK[0][2]*100,2)+'%"></i></span></button>').join('');
+const mkb=[...mk.querySelectorAll('button')];
+const mks=i=>{mkb.forEach((b,j)=>b.classList.toggle('on',j===i));mkd.innerHTML=MK[i][3]};
+mkb.forEach((b,i)=>b.onclick=()=>mks(i));mks(0);
 
-/* Dots 371 / 35 */
-const dots=document.getElementById('dots'),dl=document.getElementById('dotsl');
-dots.innerHTML=Array.from({length:371},()=>'<i></i>').join('');
-const hits=[...dots.querySelectorAll('i')];
-for(let k=0;k<35;k++)hits[Math.round(k*370/34)].classList.add('hit');
-const mode=m=>{dots.classList.toggle('perfil',m==='perfil');dl.textContent=m==='perfil'?'Por perfil: todos os 371 clientes viram referência para achar empresas parecidas no universo.':'Por CNPJ: só 35 dos 371 clientes (9%) aparecem no universo de prospecção.'};
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));mode(b.dataset.m)});mode('cnpj');
-
-/* Opção de modelo */
-const O=[['Regra ponderada (escolhida)','Cada empresa ganha uma nota pela semelhança com quem já compra, com pesos visíveis. Defensável na controladoria e com pesos que a gerente comercial pode ajustar. Para segmentar a base, RFM em quintis sobre 2.461 empresas: o comercial entende na hora e cada grupo já sugere uma ação.'],
- ['Modelo supervisionado (descartado aqui)','Poderia pontuar melhor, mas seria uma caixa-preta para quem precisava ser convencido, o SEBRAE, e para quem aprova, a controladoria. Uso ML quando o problema pede, como no modelo de evasão.']];
-const od=document.getElementById('optd');
-const oshow=i=>{document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',+x.dataset.o===i));od.innerHTML='<h3>'+O[i][0]+'</h3><p>'+O[i][1]+'</p>'};
-document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>oshow(+b.dataset.o));oshow(0);
+/* Propensão por negócio */
+const PN=[['SSI · saúde e segurança',0.869,64.6,178],['STI · serviços tecnológicos e de inovação',0.942,82.2,107],['EP · educação profissional',0.967,94.4,36]];
+const pnd=document.getElementById('pnd'),pnf=document.getElementById('pnf');
+const pshow=i=>{document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n===i));const r=PN[i];
+ pnd.innerHTML='<h3>'+r[0]+'</h3><p>Olhando só os 10% de empresas com maior nota, o modelo encontrou '+r[2].toFixed(1).replace('.',',')+'% dos '+r[3]+' novos compradores que apareceram depois do corte. AUC de '+r[1].toFixed(3).replace('.',',')+'.'+(r[3]<50?' Amostra menor: leio com mais cautela.':'')+'</p>';
+ pnf.innerHTML='<p class="muted" style="margin:0">Novos compradores encontrados nos 10% de maior nota</p><div class="hb"><span>Aleatório</span><div><i style="--w:10%"></i></div><b>10%</b></div><div class="hb"><span>Modelo</span><div><i class="mint" style="--w:'+r[2]+'%"></i></div><b>'+Math.round(r[2])+'%</b></div><p class="muted" style="margin:0">Validação temporal: treino até 1º/jul/2026, teste com quem comprou depois.</p>';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>pnf.closest('.s').classList.add('seen')));};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{pnf.closest('.s').classList.remove('seen');pshow(+b.dataset.n)});pshow(0);
 
 /* Laboratório */
 const L=[
